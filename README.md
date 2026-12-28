@@ -31,7 +31,18 @@ Panduan yang selalu dipakai saat membuat produk digital atau perangkat lunak. Pr
 
 ## 6. Kepatuhan dan Privasi (Compliance & Privacy)
 
-- Pengelolaan data pengguna mengikuti regulasi yang berlaku (UU PDP di Indonesia atau GDPR), di luar aspek teknis keamanan (security).
+- Pengelolaan data pengguna mengikuti regulasi yang berlaku (UU PDP di Indonesia atau GDPR). Sisi teknisnya ada di bagian Keamanan.
+
+## 7. Keamanan (Security)
+
+- **Authentication & Authorization:** pengguna terbukti siapa dirinya, dan hanya bisa mengakses data serta aksi yang menjadi haknya. Pengecekan hak akses dilakukan di server, bukan hanya di tampilan.
+- **Least Privilege:** setiap akun, token, dan layanan diberi akses sekecil yang dibutuhkan.
+- **Input Validation:** semua data dari luar dianggap tidak tepercaya dan divalidasi, supaya aman dari injection dan XSS.
+- **Secrets Management:** API key, password, dan token tidak pernah masuk repo, log, atau kode frontend. Kalau bocor, langsung diganti.
+- **Data Protection:** data dikirim lewat HTTPS, data sensitif dienkripsi, dan password disimpan dalam bentuk hash.
+- **Dependency & Update:** library dipantau dan diperbarui, terutama yang punya celah keamanan.
+- **Abuse Protection:** ada rate limit dan pembatasan percobaan login.
+- **Backup & Recovery:** data penting dicadangkan, dan proses pemulihannya pernah dicoba.
 
 ## Checklist sebelum rilis
 
@@ -43,3 +54,8 @@ Panduan yang selalu dipakai saat membuat produk digital atau perangkat lunak. Pr
 - [ ] Sudah dicoba di ukuran layar, perangkat, dan sistem operasi yang ditargetkan.
 - [ ] Error tracking dan log aktif.
 - [ ] Data pengguna yang dikumpulkan jelas, seperlunya, dan sesuai UU PDP atau GDPR.
+- [ ] Hak akses dicek di server dan sudah dicoba dengan akun yang seharusnya ditolak.
+- [ ] Input divalidasi, dan ada rate limit untuk login serta form publik.
+- [ ] Tidak ada secret di repo, riwayat commit, log, atau bundle frontend.
+- [ ] Dependency sudah diperiksa dari celah keamanan yang diketahui.
+- [ ] Backup aktif dan pemulihannya sudah pernah dicoba.
